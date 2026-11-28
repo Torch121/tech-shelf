@@ -1,31 +1,89 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tarek's Tech Shelf</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Volté | Curated tech, hand-picked</title>
+<meta name="description" content="Volté: a small, curated shelf of premium cables, adapters and in-ear monitors.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111'/%3E%3Cpath d='M36 8 18 36h12l-4 20 20-30H34z' fill='%23d4af6a'/%3E%3C/svg%3E">
 <style>
-:root{--ink:#111;--mut:#6b6b6b;--line:#e7e7e4;--bg:#fafaf8;--acc:#1f4fd8}
-*{box-sizing:border-box}body{margin:0;font:15px/1.5 -apple-system,Segoe UI,Inter,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
-header{padding:56px 24px 28px;max-width:1100px;margin:auto}h1{font-size:30px;margin:0 0 6px;letter-spacing:-.02em}header p{margin:0;color:var(--mut)}
-.bar{max-width:1100px;margin:0 auto;padding:0 24px 20px;display:flex;gap:10px;flex-wrap:wrap}
-.bar input{flex:1;min-width:200px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
-.chip{padding:9px 14px;border:1px solid var(--line);border-radius:99px;background:#fff;cursor:pointer;font:inherit}.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.grid{max-width:1100px;margin:auto;padding:0 24px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
-.card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;transition:.15s}.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px #0001}
-.card img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#eee}.card div{padding:14px}.card h3{margin:0 0 4px;font-size:15px}.card small{color:var(--mut)}
-.price{margin-top:8px;font-weight:600}.tbd{color:#b45309;background:#fef3c7;padding:2px 8px;border-radius:6px;font-size:13px}
-.modal{position:fixed;inset:0;background:#0007;display:none;align-items:center;justify-content:center;padding:16px;z-index:9}.modal.show{display:flex}
-.sheet{background:#fff;border-radius:16px;max-width:880px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr}
-.gal img.main{width:100%;display:block;aspect-ratio:1;object-fit:cover}.th{display:flex;gap:8px;padding:8px}.th img{width:60px;height:60px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid transparent}.th img.on{border-color:var(--ink)}
-.info{padding:24px}.info h2{margin:0 0 8px}.info ul{padding-left:18px;color:#333}.btn{display:inline-block;margin-top:14px;padding:12px 18px;background:var(--ink);color:#fff;border-radius:10px;text-decoration:none}
-.x{position:absolute;right:24px;top:20px;background:#fff;border:0;border-radius:50%;width:36px;height:36px;font-size:20px;cursor:pointer}
-footer{text-align:center;color:var(--mut);padding:30px;border-top:1px solid var(--line)}
-@media(max-width:700px){.sheet{grid-template-columns:1fr}}
+:root{--bg:#f7f5f1;--card:#fff;--ink:#14130f;--mut:#76736b;--line:#e8e4dc;--gold:#b8924a;--gold2:#d4af6a;--shadow:0 10px 30px #0000000f;--soft:#f1eee8}
+[data-theme=dark]{--bg:#0e0e0d;--card:#181816;--ink:#f3efe6;--mut:#a09b90;--line:#2a2926;--gold:#d4af6a;--gold2:#e8c98a;--shadow:0 10px 30px #0006;--soft:#222220}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:15px/1.55 -apple-system,"Segoe UI",Inter,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);transition:background .3s,color .3s}
+.wrap{max-width:1180px;margin:auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo i{width:34px;height:34px;border-radius:10px;background:#111;display:grid;place-items:center}
+[data-theme=dark] .logo i{background:#222}
+.logo svg{width:18px;fill:var(--gold2)}
+.logo b{font:600 22px/1 Georgia,"Times New Roman",serif;letter-spacing:.14em;text-transform:uppercase}
+.logo small{display:block;font:500 9px/1 sans-serif;letter-spacing:.34em;color:var(--mut);margin-top:4px}
+.nr{display:flex;gap:10px;align-items:center}
+.ib{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:16px;display:grid;place-items:center}
+.cta{padding:10px 18px;border-radius:99px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:14px}
+.hero{padding:72px 0 36px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.eyebrow{letter-spacing:.3em;text-transform:uppercase;font-size:11px;color:var(--gold);font-weight:600}
+h1{font:400 clamp(38px,6vw,68px)/1.04 Georgia,"Times New Roman",serif;margin:14px 0 18px;letter-spacing:-.02em}
+h1 em{color:var(--gold);font-style:italic}
+.hero p{color:var(--mut);max-width:480px;font-size:17px}
+.hero .cta{display:inline-block;margin-top:22px}
+.hc{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hc div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+.hc div:first-child{grid-column:span 2;background:linear-gradient(135deg,#1a1814,#34291a);color:#f3efe6;border:0}
+.hc div:first-child span{color:#d4af6a}
+.hc strong{display:block;font:400 34px/1.1 Georgia,serif}.hc span{color:var(--mut);font-size:13px}
+.sec{display:flex;justify-content:space-between;align-items:end;margin:48px 0 18px}
+.sec h2{font:400 28px Georgia,serif;margin:0}
+.car{position:relative}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 18px}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 min(340px,80%);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:12px;cursor:pointer;box-shadow:var(--shadow);transition:.25s}
+.slide:hover{transform:translateY(-4px)}
+.slide img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block}
+.slide div{padding:12px 6px 6px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.slide h3{margin:0;font-size:15px}.slide b{color:var(--gold);white-space:nowrap}
+.arr{position:absolute;top:42%;z-index:2}.arr.l{left:-14px}.arr.r{right:-14px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.bar input{flex:1;min-width:180px;padding:11px 16px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--card);color:var(--ink)}
+.chip{padding:9px 16px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);cursor:pointer;font:inherit}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.vt{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.vt button{border:0;background:none;color:var(--mut);padding:10px 14px;cursor:pointer;font-size:15px}.vt button.on{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;padding-bottom:70px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:12px;cursor:pointer;transition:.25s;box-shadow:var(--shadow)}
+.card:hover{transform:translateY(-5px);border-color:var(--gold)}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:15px;display:block;background:var(--soft)}
+.card .t{padding:14px 8px 8px}.card h3{margin:0 0 3px;font-size:15.5px}.card small{color:var(--mut)}
+.pr{margin-top:10px;font:600 16px Georgia,serif;color:var(--gold)}
+.grid.list{grid-template-columns:1fr;gap:14px}
+.list .card{display:grid;grid-template-columns:150px 1fr auto;gap:18px;align-items:center}
+.list .card img{aspect-ratio:1;border-radius:14px}.list .card .t{padding:0}.list .pr{margin:0;padding-right:14px;font-size:20px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
+.modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}.modal.show{display:flex;animation:f .25s}
+@keyframes f{from{opacity:0}}
+.sheet{position:relative;background:var(--card);border-radius:24px;max-width:900px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;animation:u .3s}
+@keyframes u{from{transform:translateY(20px);opacity:0}}
+.gal{padding:14px}.gal img.main{width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px;display:block}
+.th{display:flex;gap:8px;padding-top:10px}.th img{width:58px;height:58px;object-fit:cover;border-radius:10px;cursor:pointer;border:2px solid transparent}.th img.on{border-color:var(--gold)}
+.info{padding:32px 28px}.info h2{font:400 28px Georgia,serif;margin:0 0 10px}.info ul{padding-left:18px;color:var(--mut)}
+.info .pr{font-size:26px}
+.btn{display:inline-block;margin-top:16px;padding:13px 22px;background:var(--ink);color:var(--bg);border-radius:99px;text-decoration:none;font-weight:600}
+.x{position:absolute;right:14px;top:14px;z-index:2;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:50%;width:38px;height:38px;font-size:20px;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:36px 0;text-align:center;color:var(--mut)}
+footer b{font-family:Georgia,serif;letter-spacing:.2em;color:var(--ink)}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:40px}.sheet{grid-template-columns:1fr}.list .card{grid-template-columns:90px 1fr}.list .pr{grid-column:2}.arr{display:none}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
 </style></head><body>
-<header><h1>Tarek's Tech Shelf</h1><p>Cables, adapters and in-ear monitors. Pre-owned and new. Contact to buy, no online checkout.</p></header>
-<div class="bar"><input id="q" placeholder="Search items"><span id="chips"></span></div>
-<main class="grid" id="grid"></main>
-<div class="modal" id="m"><button class="x" onclick="closeM()">×</button><div class="sheet" id="sheet"></div></div>
-<footer>Sample prices in TND. Contact: <a href="https://wa.me/21696923000" style="color:inherit"><b>WhatsApp +216 96 923 000</b></a></footer>
+<nav><div class="wrap"><a class="logo" href="#top"><i><svg viewBox="0 0 24 24"><path d="M13.5 1 4 14h6l-2 9 11-14h-6z"/></svg></i><span><b>Volté</b><small>CURATED TECH</small></span></a>
+<div class="nr"><button class="ib" id="th" title="Toggle dark mode" aria-label="Toggle dark mode">☾</button><a class="cta" id="c1" href="#">WhatsApp</a></div></div></nav>
+<header class="wrap hero" id="top"><div class="rv"><div class="eyebrow">The Volté collection</div><h1>Small things, <em>chosen well.</em></h1><p>Premium cables, adapters and in-ear monitors, hand-picked and tested. No checkout, no noise. Message me and it is yours.</p><a class="cta" href="#shop">Browse the shelf</a></div>
+<div class="hc rv"><div><strong>80Gbps</strong><span>Thunderbolt 5 cables, 240W power</span></div><div><strong>10</strong><span>pieces on the shelf</span></div><div><strong>1:1</strong><span>direct chat, fast replies</span></div></div></header>
+<section class="wrap rv"><div class="sec"><h2>Featured</h2><span class="eyebrow">Swipe</span></div><div class="car"><button class="ib arr l" onclick="sc(-1)" aria-label="Previous">‹</button><div class="track" id="track"></div><button class="ib arr r" onclick="sc(1)" aria-label="Next">›</button></div></section>
+<main class="wrap" id="shop"><div class="sec rv"><h2>The shelf</h2></div>
+<div class="bar rv"><input id="q" placeholder="Search the shelf"><span id="chips"></span><div class="vt"><button id="vg" class="on" title="Grid view" aria-label="Grid view">▦</button><button id="vl" title="List view" aria-label="List view">☰</button></div></div>
+<div class="grid" id="grid"></div></main>
+<div class="modal" id="m"><div class="sheet" id="sheet"></div></div>
+<footer><div class="wrap"><b>VOLTÉ</b><p>Sample prices in TND. Contact: <a id="c2" href="#" style="color:inherit"><b style="letter-spacing:0;font-family:inherit">WhatsApp +216 96 923 000</b></a></p></div></footer>
 <script src="img1.js"></script><script src="img2.js"></script><script src="img3.js"></script>
 <script>
-const CONTACT="https://wa.me/21696923000"; // TODO: replace with contact link e.g. https://wa.me/216XXXXXXXX
+const CONTACT="https://wa.me/21696923000";
 const items=[
 {p:25,n:"Hagibis USB-C to USB-A Adapter",c:"Adapters",s:"Right-angle, 10Gbps",d:"Compact right-angle adapter that turns a USB-C port into USB-A. Rated 10Gbps data.",sp:["USB-C male to USB-A female","Right-angle (90°) design","10Gbps data speed","Brand: Hagibis"],i:["hagibis-1","hagibis-2"]},
 {p:60,n:"ND Leo In-Ear Earphones",c:"Audio",s:"Wired HiFi IEM, boxed",d:"Wired HiFi in-ear earphones in the original sealed box.",sp:["Brand/model: ND Leo","Wired, in-ear","Sealed retail box"],i:["nd-leo-box"]},
@@ -38,11 +96,32 @@ const items=[
 {p:50,n:"UGOURD Thunderbolt 4 Cable",c:"Cables",s:"Grey braided",d:"Grey braided cable marked Thunderbolt 4.",sp:["Brand: UGOURD","Thunderbolt 4","Braided, grey"],i:["ugourd-1","ugourd-2"]},
 {p:35,n:"USB-C to 3.5mm DAC Dongle",c:"Audio",s:"Silver, twisted cable",d:"USB-C headphone DAC/adapter with a silver twisted cable. Adds a 3.5mm jack to phones and laptops.",sp:["USB-C to 3.5mm","Silver finish","Twisted cable"],i:["dac-1","dac-2"]}
 ];
-let cat="All";const $=id=>document.getElementById(id);
+const $=id=>document.getElementById(id);let cat="All",view="grid";
+$("c1").href=$("c2").href=CONTACT;
+const im=k=>"data:image/jpeg;base64,"+IMG[k];
+// theme
+const root=document.documentElement;
+function setT(t){root.dataset.theme=t;$("th").textContent=t=="dark"?"☀":"☾";try{localStorage.t=t}catch(e){}}
+setT((()=>{try{return localStorage.t}catch(e){}})()||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"));
+$("th").onclick=()=>setT(root.dataset.theme=="dark"?"light":"dark");
+// carousel
+$("track").innerHTML=items.map((x,k)=>[x,k]).filter(([x])=>x.p>=50).map(([x,k])=>`<div class="slide" onclick="openM(${k})"><img src="${im(x.i[0])}" alt="${x.n}"><div><h3>${x.n}</h3><b>${x.p} TND</b></div></div>`).join("");
+function sc(d){const t=$("track");t.scrollBy({left:d*(t.firstElementChild.offsetWidth+18),behavior:"smooth"})}
+setInterval(()=>{const t=$("track");if(matchMedia("(hover:hover)").matches&&t.matches(":hover"))return;if(t.scrollLeft+t.clientWidth>=t.scrollWidth-4)t.scrollTo({left:0,behavior:"smooth"});else sc(1)},4500);
+// grid
 const cats=["All",...new Set(items.map(x=>x.c))];
-function chips(){$("chips").innerHTML=cats.map(c=>`<button class="chip ${c==cat?'on':''}" onclick="cat='${c}';chips();draw()">${c}</button>`).join(" ")}
-function draw(){const q=$("q").value.toLowerCase();$("grid").innerHTML=items.map((x,k)=>[x,k]).filter(([x])=>(cat=="All"||x.c==cat)&&(x.n+x.s).toLowerCase().includes(q)).map(([x,k])=>`<div class="card" onclick="openM(${k})"><img loading="lazy" src="data:image/jpeg;base64,${IMG[x.i[0]]}" alt=""><div><h3>${x.n}</h3><small>${x.s}</small><div class="price" style="padding:8px 0 0">${x.p} TND</div></div></div>`).join("")}
-function openM(k){const x=items[k];$("sheet").innerHTML=`<div class="gal"><img class="main" id="mi" src="data:image/jpeg;base64,${IMG[x.i[0]]}"><div class="th">${x.i.map((a,j)=>`<img class="${j?'':'on'}" src="data:image/jpeg;base64,${IMG[a]}" onclick="mi.src=this.src;document.querySelectorAll('.th img').forEach(e=>e.classList.remove('on'));this.classList.add('on')">`).join("")}</div></div><div class="info"><h2>${x.n}</h2><p>${x.d}</p><ul>${x.sp.map(s=>`<li>${s}</li>`).join("")}</ul><p class="price">${x.p} TND</p><a class="btn" href="${CONTACT}">Contact to buy</a></div>`;$("m").classList.add("show")}
+function chips(){$("chips").innerHTML=cats.map(c=>`<button class="chip ${c==cat?"on":""}" onclick="cat='${c}';chips();draw()">${c}</button>`).join(" ")}
+function draw(){const q=$("q").value.toLowerCase();const g=$("grid");g.className="grid"+(view=="list"?" list":"");
+g.innerHTML=items.map((x,k)=>[x,k]).filter(([x])=>(cat=="All"||x.c==cat)&&(x.n+x.s).toLowerCase().includes(q)).map(([x,k])=>`<div class="card rv" onclick="openM(${k})"><img loading="lazy" src="${im(x.i[0])}" alt="${x.n}"><div class="t"><h3>${x.n}</h3><small>${x.s}</small></div><div class="pr">${x.p} TND</div></div>`).join("");reveal()}
+$("vg").onclick=()=>{view="grid";$("vg").className="on";$("vl").className="";draw()};
+$("vl").onclick=()=>{view="list";$("vl").className="on";$("vg").className="";draw()};
+$("q").oninput=draw;
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+function reveal(){document.querySelectorAll(".rv:not(.in)").forEach((e,i)=>{e.style.transitionDelay=Math.min(i%6,5)*70+"ms";io.observe(e)})}
+// modal
+function openM(k){const x=items[k];$("sheet").innerHTML=`<button class="x" onclick="closeM()" aria-label="Close">×</button><div class="gal"><img class="main" id="mi" src="${im(x.i[0])}"><div class="th">${x.i.map((a,j)=>`<img class="${j?"":"on"}" src="${im(a)}" onclick="mi.src=this.src;document.querySelectorAll('.th img').forEach(e=>e.classList.remove('on'));this.classList.add('on')">`).join("")}</div></div><div class="info"><div class="eyebrow">${x.c}</div><h2>${x.n}</h2><p>${x.d}</p><ul>${x.sp.map(s=>`<li>${s}</li>`).join("")}</ul><div class="pr">${x.p} TND</div><a class="btn" href="${CONTACT}">Contact to buy</a></div>`;$("m").classList.add("show")}
 function closeM(){$("m").classList.remove("show")}
-$("m").onclick=e=>{if(e.target.id=="m")closeM()};$("q").oninput=draw;chips();draw();
+$("m").onclick=e=>{if(e.target.id=="m")closeM()};addEventListener("keydown",e=>{if(e.key=="Escape")closeM()});
+chips();draw();reveal();
 </script></body></html>

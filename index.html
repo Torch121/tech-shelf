@@ -34,76 +34,89 @@ nav{position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);background:color-
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
 .logo i{width:34px;height:34px;border-radius:10px;background:#111;display:grid;place-items:center}
-[data-theme=dark] .logo i{background:#222}
-.logo svg{width:18px;fill:var(--gold2)}
-.logo b{font:600 22px/1 Georgia,"Times New Roman",serif;letter-spacing:.14em;text-transform:uppercase}
-.logo small{display:block;font:500 9px/1 sans-serif;letter-spacing:.34em;color:var(--mut);margin-top:4px}
+<meta name="description" content="Voltlab: Thunderbolt and USB-C cables, adapters, DACs and in-ear monitors.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1220'/%3E%3Cpath d='M36 8 18 36h12l-4 20 20-30H34z' fill='%2322d3ee'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f1f5f9;--card:#fff;--ink:#0b1220;--mut:#5b6778;--line:#dbe3ec;--gold:#0a6cff;--gold2:#22d3ee;--shadow:0 8px 24px #0b122010;--soft:#e8eef5;--grid:#0b122008}
+[data-theme=dark]{--bg:#070a10;--card:#0e131b;--ink:#e8f0fa;--mut:#8b9bb0;--line:#1b2634;--gold:#22d3ee;--gold2:#22d3ee;--shadow:0 10px 30px #0008;--soft:#151c27;--grid:#ffffff0a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:36px 36px;margin:0;font:15px/1.55 -apple-system,"Segoe UI",Inter,Helvetica,Arial,sans-serif;color:var(--ink);background-color:var(--bg);transition:background .3s,color .3s}
+.wrap{max-width:1180px;margin:auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo i{width:34px;height:34px;border-radius:8px;background:#0b1220;display:grid;place-items:center}
+.logo i{box-shadow:0 0 0 1px #22d3ee66,0 0 14px #22d3ee55}
+.logo svg{width:18px;fill:#22d3ee}
+.logo b{font:600 22px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}
+.logo small{display:block;font:500 8.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.2em;color:var(--mut);margin-top:4px}
 .nr{display:flex;gap:10px;align-items:center}
 .ib{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:16px;display:grid;place-items:center}
-.cta{padding:10px 18px;border-radius:99px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:14px}
-.hero{padding:72px 24px 36px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
-.eyebrow{letter-spacing:.3em;text-transform:uppercase;font-size:11px;color:var(--gold);font-weight:600}
-h1{font:400 clamp(38px,6vw,68px)/1.04 Georgia,"Times New Roman",serif;margin:14px 0 18px;letter-spacing:-.02em}
-h1 em{color:var(--gold);font-style:italic}
+.cta{padding:10px 18px;border-radius:8px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:14px}
+.hero{position:relative;padding:72px 24px 36px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.eyebrow{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.18em;text-transform:uppercase;font-size:11px;color:var(--gold);font-weight:600}
+h1{font:700 clamp(34px,5.4vw,60px)/1.06 ui-monospace,"SF Mono",Menlo,Consolas,monospace;margin:14px 0 18px;letter-spacing:-.04em}
+h1 em{color:var(--gold);font-style:normal}
 .hero p{color:var(--mut);max-width:480px;font-size:17px}
 .hero .cta{display:inline-block;margin-top:22px}
 .hc{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.hc div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
-.hc div:first-child{grid-column:span 2;background:linear-gradient(135deg,#1a1814,#34291a);color:#f3efe6;border:0}
-.hc div:first-child span{color:#d4af6a}
-.hc strong{display:block;font:400 34px/1.1 Georgia,serif}.hc span{color:var(--mut);font-size:13px}
+.hc div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;box-shadow:var(--shadow)}
+.hc div:first-child{grid-column:span 2;background:linear-gradient(135deg,#04101c,#0a3a66);color:#e8f0fa;border:0}
+.hc div:first-child span{color:#7fe3f5}
+.hc strong{display:block;font:700 30px/1.1 ui-monospace,"SF Mono",Menlo,Consolas,monospace}.hc span{color:var(--mut);font-size:13px}
 .sec{display:flex;justify-content:space-between;align-items:end;margin:48px 0 18px}
-.sec h2{font:400 28px Georgia,serif;margin:0}
+.sec h2{font:700 24px ui-monospace,"SF Mono",Menlo,Consolas,monospace;margin:0}
 .car{position:relative}
 .track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 18px}
 .track::-webkit-scrollbar{display:none}
-.slide{flex:0 0 min(340px,80%);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:12px;cursor:pointer;box-shadow:var(--shadow);transition:.25s}
+.slide{flex:0 0 min(340px,80%);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;box-shadow:var(--shadow);transition:.25s}
 .slide:hover{transform:translateY(-4px)}
-.slide img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block}
+.slide img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block}
 .slide div{padding:12px 6px 6px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .slide h3{margin:0;font-size:15px}.slide b{color:var(--gold);white-space:nowrap}
 .arr{position:absolute;top:42%;z-index:2}.arr.l{left:-14px}.arr.r{right:-14px}
 .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
 .bar input{flex:1;min-width:180px;padding:11px 16px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--card);color:var(--ink)}
-.chip{padding:9px 16px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);cursor:pointer;font:inherit}
+.chip{padding:9px 16px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer;font:inherit}
 .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .vt{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
 .vt button{border:0;background:none;color:var(--mut);padding:10px 14px;cursor:pointer;font-size:15px}.vt button.on{background:var(--ink);color:var(--bg)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;padding-bottom:70px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:12px;cursor:pointer;transition:.25s;box-shadow:var(--shadow)}
-.card:hover{transform:translateY(-5px);border-color:var(--gold)}
-.card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:15px;display:block;background:var(--soft)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;transition:.25s;box-shadow:var(--shadow)}
+.card:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 12px 30px #22d3ee22}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block;background:var(--soft)}
 .card .t{padding:14px 8px 8px}.card h3{margin:0 0 3px;font-size:15.5px}.card small{color:var(--mut)}
-.pr{margin-top:10px;font:600 16px Georgia,serif;color:var(--gold)}
+.sp{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.sp i{font:500 11px/1 ui-monospace,Menlo,Consolas,monospace;font-style:normal;padding:5px 7px;border:1px solid var(--line);border-radius:5px;color:var(--mut);background:var(--soft)}
+.pr{margin-top:10px;font:600 16px ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:var(--gold)}
 .grid.list{grid-template-columns:1fr;gap:14px}
 .list .card{display:grid;grid-template-columns:150px 1fr auto;gap:18px;align-items:center}
 .list .card img{aspect-ratio:1;border-radius:14px}.list .card .t{padding:0}.list .pr{margin:0;padding-right:14px;font-size:20px}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
 .modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}.modal.show{display:flex;animation:f .25s}
 @keyframes f{from{opacity:0}}
-.sheet{position:relative;background:var(--card);border-radius:24px;max-width:900px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;animation:u .3s}
+.sheet{position:relative;background:var(--card);border-radius:16px;max-width:900px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;animation:u .3s}
 @keyframes u{from{transform:translateY(20px);opacity:0}}
-.gal{padding:14px}.gal img.main{width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px;display:block}
+.gal{padding:14px}.gal img.main{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
 .th{display:flex;gap:8px;padding-top:10px}.th img{width:58px;height:58px;object-fit:cover;border-radius:10px;cursor:pointer;border:2px solid transparent}.th img.on{border-color:var(--gold)}
-.info{padding:32px 28px}.info h2{font:400 28px Georgia,serif;margin:0 0 10px}.info ul{padding-left:18px;color:var(--mut)}
+.info{padding:32px 28px}.info h2{font:700 24px ui-monospace,"SF Mono",Menlo,Consolas,monospace;margin:0 0 10px}.info ul{padding-left:18px;color:var(--mut)}
 .info .pr{font-size:26px}
-.btn{display:inline-block;margin-top:16px;padding:13px 22px;background:var(--ink);color:var(--bg);border-radius:99px;text-decoration:none;font-weight:600}
+.btn{display:inline-block;margin-top:16px;padding:13px 22px;background:var(--ink);color:var(--bg);border-radius:8px;text-decoration:none;font-weight:600}
 .x{position:absolute;right:14px;top:14px;z-index:2;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:50%;width:38px;height:38px;font-size:20px;cursor:pointer}
 footer{border-top:1px solid var(--line);padding:36px 0;text-align:center;color:var(--mut)}
-footer b{font-family:Georgia,serif;letter-spacing:.2em;color:var(--ink)}
+footer b{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.14em;color:var(--ink)}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:40px}.sheet{grid-template-columns:1fr}.list .card{grid-template-columns:90px 1fr}.list .pr{grid-column:2}.arr{display:none}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
 </style></head><body>
-<nav><div class="wrap"><a class="logo" href="#top"><i><svg viewBox="0 0 24 24"><path d="M13.5 1 4 14h6l-2 9 11-14h-6z"/></svg></i><span><b>Volté</b><small>CURATED TECH</small></span></a>
+<nav><div class="wrap"><a class="logo" href="#top"><i><svg viewBox="0 0 24 24"><path d="M13.5 1 4 14h6l-2 9 11-14h-6z"/></svg></i><span><b>Volt<span style="color:var(--gold2)">lab</span></b><small>CABLES · ADAPTERS · AUDIO</small></span></a>
 <div class="nr"><button class="ib" id="th" title="Toggle dark mode" aria-label="Toggle dark mode">☾</button><a class="cta" id="c1" href="#">WhatsApp</a></div></div></nav>
-<header class="wrap hero" id="top"><div class="rv"><div class="eyebrow">The Volté collection</div><h1>Small things, <em>chosen well.</em></h1><p>Premium cables, adapters and in-ear monitors, hand-picked and tested. No checkout, no noise. Message me and it is yours.</p><a class="cta" href="#shop">Browse the shelf</a></div>
-<div class="hc rv"><div><strong>80Gbps</strong><span>Thunderbolt 5 cables, 240W power</span></div><div><strong>10</strong><span>pieces on the shelf</span></div><div><strong>1:1</strong><span>direct chat, fast replies</span></div></div></header>
-<section class="wrap rv"><div class="sec"><h2>Featured</h2><span class="eyebrow">Swipe</span></div><div class="car"><button class="ib arr l" onclick="sc(-1)" aria-label="Previous">‹</button><div class="track" id="track"></div><button class="ib arr r" onclick="sc(1)" aria-label="Next">›</button></div></section>
-<main class="wrap" id="shop"><div class="sec rv"><h2>The shelf</h2></div>
-<div class="bar rv"><input id="q" placeholder="Search the shelf"><span id="chips"></span><div class="vt"><button id="vg" class="on" title="Grid view" aria-label="Grid view">▦</button><button id="vl" title="List view" aria-label="List view">☰</button></div></div>
+<header class="wrap hero" id="top"><div class="rv"><div class="eyebrow">// in stock now</div><h1>Gear that <em>just works.</em></h1><p>Thunderbolt 5 and USB-C cables, adapters, DACs and in-ear monitors. Specs up front, no checkout. Message me and it is yours.</p><a class="cta" href="#shop">Browse the gear</a></div>
+<div class="hc rv"><div><strong>80Gbps</strong><span>Thunderbolt 5 cables, 240W power</span></div><div><strong>240W</strong><span>max charging power</span></div><div><strong>10</strong><span>products in stock</span></div></div></header>
+<section class="wrap rv"><div class="sec"><h2>Featured</h2><span class="eyebrow">// featured</span></div><div class="car"><button class="ib arr l" onclick="sc(-1)" aria-label="Previous">‹</button><div class="track" id="track"></div><button class="ib arr r" onclick="sc(1)" aria-label="Next">›</button></div></section>
+<main class="wrap" id="shop"><div class="sec rv"><h2>All gear</h2></div>
+<div class="bar rv"><input id="q" placeholder="Search gear, e.g. Thunderbolt"><span id="chips"></span><div class="vt"><button id="vg" class="on" title="Grid view" aria-label="Grid view">▦</button><button id="vl" title="List view" aria-label="List view">☰</button></div></div>
 <div class="grid" id="grid"></div></main>
 <div class="modal" id="m"><div class="sheet" id="sheet"></div></div>
-<footer><div class="wrap"><b>VOLTÉ</b><p>Sample prices in TND. Contact: <a id="c2" href="#" style="color:inherit"><b style="letter-spacing:0;font-family:inherit">WhatsApp +216 96 923 000</b></a></p></div></footer>
+<footer><div class="wrap"><b>VOLTLAB</b><p>Sample prices in TND. Contact: <a id="c2" href="#" style="color:inherit"><b style="letter-spacing:0;font-family:inherit">WhatsApp +216 96 923 000</b></a></p></div></footer>
 <script src="img1.js"></script><script src="img2.js"></script><script src="img3.js"></script>
 <script>
 const CONTACT="https://wa.me/21696923000";
@@ -135,7 +148,7 @@ setInterval(()=>{const t=$("track");if(matchMedia("(hover:hover)").matches&&t.ma
 const cats=["All",...new Set(items.map(x=>x.c))];
 function chips(){$("chips").innerHTML=cats.map(c=>`<button class="chip ${c==cat?"on":""}" onclick="cat='${c}';chips();draw()">${c}</button>`).join(" ")}
 function draw(){const q=$("q").value.toLowerCase();const g=$("grid");g.className="grid"+(view=="list"?" list":"");
-g.innerHTML=items.map((x,k)=>[x,k]).filter(([x])=>(cat=="All"||x.c==cat)&&(x.n+x.s).toLowerCase().includes(q)).map(([x,k])=>`<div class="card rv" onclick="openM(${k})"><img loading="lazy" src="${im(x.i[0])}" alt="${x.n}"><div class="t"><h3>${x.n}</h3><small>${x.s}</small></div><div class="pr">${x.p} TND</div></div>`).join("");reveal()}
+g.innerHTML=items.map((x,k)=>[x,k]).filter(([x])=>(cat=="All"||x.c==cat)&&(x.n+x.s).toLowerCase().includes(q)).map(([x,k])=>`<div class="card rv" onclick="openM(${k})"><img loading="lazy" src="${im(x.i[0])}" alt="${x.n}"><div class="t"><h3>${x.n}</h3><small>${x.s}</small><div class="sp">${x.sp.slice(0,3).map(t=>`<i>${t}</i>`).join("")}</div></div><div class="pr">${x.p} TND</div></div>`).join("");reveal()}
 $("vg").onclick=()=>{view="grid";$("vg").className="on";$("vl").className="";draw()};
 $("vl").onclick=()=>{view="list";$("vl").className="on";$("vg").className="";draw()};
 $("q").oninput=draw;

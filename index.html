@@ -163,7 +163,7 @@ function sc(d){const t=$("track");t.scrollBy({left:d*(t.firstElementChild.offset
 function chips(){$("chips").innerHTML=["All",...cats].map(c=>`<button class="chip ${c==cat?"on":""}" aria-pressed="${c==cat}" onclick="cat='${c}';chips();draw()">${c}</button>`).join("")}
 const conds=[...new Set(items.map(x=>x.cd).filter(Boolean))];
 if(items.some(x=>x.st)){$("fst").hidden=false}
-if(conds.length){$("fcd").hidden=false;$("fcd").innerHTML+=conds.map(c=>`<option>${c}</option>`).join("")}
+if(conds.length>1){$("fcd").hidden=false;$("fcd").innerHTML+=conds.map(c=>`<option>${c}</option>`).join("")}
 function draw(){const q=$("q").value.toLowerCase().trim(),g=$("grid"),so=$("srt").value;g.className="grid"+(view=="list"?" list":"");
 let l=items.map((x,k)=>[x,k]).filter(([x])=>(cat=="All"||x.c==cat)&&[x.n,x.b,x.s,x.sp.join(" ")].join(" ").toLowerCase().includes(q)&&(!$("fst").value||x.st==$("fst").value)&&(!$("fcd").value||x.cd==$("fcd").value));
 if(so=="pa")l.sort((a,b)=>a[0].p-b[0].p);if(so=="pd")l.sort((a,b)=>b[0].p-a[0].p);if(so=="n")l.sort((a,b)=>a[0].n.localeCompare(b[0].n));
